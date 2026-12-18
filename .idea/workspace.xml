@@ -27,6 +27,65 @@
     <commands />
     <urls />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000000084" />
+      <entry key="S5" value="1.0000064238048447" />
+      <entry key="S10" value="1.0065834187889195" />
+      <entry key="S30" value="1.879649351266115" />
+      <entry key="S60" value="5.091375415991687" />
+      <entry key="M2" value="12.365290763407138" />
+      <entry key="M5" value="30.175780252666453" />
+      <entry key="M10" value="50.172123774610576" />
+      <entry key="M15" value="62.62286012190113" />
+      <entry key="M30" value="84.09130467388738" />
+      <entry key="H1" value="115.4644550573473" />
+      <entry key="H2" value="158.26993468806327" />
+      <entry key="H4" value="197.61388683007647" />
+      <entry key="D1" value="246.7449281437498" />
+      <entry key="W1" value="257.19161036140974" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.9729073795324664E-259" />
+      <entry key="S2" value="2.554392336610728E-65" />
+      <entry key="S5" value="2.0724086786157934E-26" />
+      <entry key="S10" value="2.0122862021497733E-13" />
+      <entry key="S30" value="9.277550473190808E-5" />
+      <entry key="S60" value="0.013617180809506515" />
+      <entry key="M2" value="0.16501463559770962" />
+      <entry key="M5" value="0.7372559905855867" />
+      <entry key="M10" value="1.2143313658647514" />
+      <entry key="M15" value="1.4355872909275922" />
+      <entry key="M30" value="1.7587857185980007" />
+      <entry key="H1" value="2.277845656254513" />
+      <entry key="H2" value="3.060970318550431" />
+      <entry key="H4" value="3.8088955657303836" />
+      <entry key="D1" value="4.76060667057695" />
+      <entry key="W1" value="4.964633872228871" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="5.394796609394432E-6" />
+      <entry key="MS500" value="0.08838834764831845" />
+      <entry key="S2" value="0.545253866332637" />
+      <entry key="S5" value="0.7845902625231397" />
+      <entry key="S10" value="0.8921302549870015" />
+      <entry key="S30" value="1.826391446302973" />
+      <entry key="S60" value="5.052046001927729" />
+      <entry key="M2" value="12.475353364823203" />
+      <entry key="M5" value="30.86373863466886" />
+      <entry key="M10" value="51.34649057382636" />
+      <entry key="M15" value="64.02536081638529" />
+      <entry key="M30" value="85.82758536014839" />
+      <entry key="H1" value="117.72602014389716" />
+      <entry key="H2" value="161.31916470735518" />
+      <entry key="H4" value="201.4152444163763" />
+      <entry key="D1" value="251.5039312560864" />
+      <entry key="W1" value="262.156004615748" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2,
   &quot;fromUser&quot;: false
@@ -36,26 +95,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.controller.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.test.executor": "Run",
+    "Python.view.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="Verplichte_taak_Python" />
@@ -98,11 +161,17 @@
       <option name="presentableId" value="Default" />
       <updated>1797600396892</updated>
       <workItem from="1797600397913" duration="943000" />
-      <workItem from="1797604099419" duration="674000" />
+      <workItem from="1797604099419" duration="6825000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$view.coverage" NAME="view Coverage Results" MODIFIED="1797616940706" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$test.coverage" NAME="test Coverage Results" MODIFIED="1797615963779" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$controller.coverage" NAME="controller Coverage Results" MODIFIED="1797615778391" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$main.coverage" NAME="main Coverage Results" MODIFIED="1797616948175" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
