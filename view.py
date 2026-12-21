@@ -32,11 +32,12 @@ class button(arcade.Sprite):
 
 
 class dopje(arcade.Sprite):
-    def __init__(self):
+    def __init__(self, kleur):
         super().__init__()
         afbeelding = Image.new("RGBA", (65,65), (0,0,0,0))
         draw = ImageDraw.Draw(afbeelding)
-        draw.circle((32,32),30, fill = "blue")
+        draw.circle((32,32),30, fill = "white")
+        self.color = arcade.color.BLUE
         self.texture = arcade.Texture(afbeelding)
 
 
@@ -57,8 +58,10 @@ class GameView(arcade.View):
         self.buttons.append(self.button1)
         self.dopjes = arcade.SpriteList()
 
+        self.flikker_tijd = 0
+
         for i in range(len(self.model.dopjes)):
-            self.dopje = dopje()
+            self.dopje = dopje("blue")
             self.dopjes.append(self.dopje)
             self.dopje.position = (self.model.dopjes[i].dopje_x,self.model.dopjes[i].dopje_y)
 
@@ -97,8 +100,8 @@ class GameView(arcade.View):
 
             for i, sprite in enumerate(self.dopjes):
                 afstand = sqrt((sprite.center_x - x) ** 2 + (sprite.center_y - y) ** 2)
-                if afstand <= 30:
-                    self.dopje.lancering_begonnen = True
+                if afstand <= 30 and self.model.dopjes[i].aan_de_beurt:
+                    self.model.dopjes[i].lancering_begonnen = True
                     self.controller.start_trekken(x, y, self.model.dopjes[i])
 
 
@@ -109,6 +112,7 @@ class GameView(arcade.View):
 
             if dopje is not None and dopje.lancering_begonnen:
                 self.controller.stop_trekken(x,y)
+                self.model.beurtregeling()
 
     def on_update(self, delta_time):
 
@@ -117,4 +121,19 @@ class GameView(arcade.View):
                 modeldopje = self.model.dopjes[i]
                 modeldopje.update()
                 sprite.position = (modeldopje.dopje_x,modeldopje.dopje_y)
+                self.flikker_tijd += delta_time*0.3
+                self.flikker_dopje_aan_beurt(sprite, modeldopje)
+
+    def flikker_dopje_aan_beurt(self, sprite, modeldopje):
+
+        if modeldopje.aan_de_beurt:
+
+            if self.flikker_tijd % 1 < 0.5:
+                sprite.color = arcade.color.DARK_BLUE
+
+            else:
+                sprite.color = arcade.color.BLUE
+
+        else:
+            sprite.color = arcade.color.BLUE
 
