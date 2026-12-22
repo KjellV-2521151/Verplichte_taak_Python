@@ -6,8 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="d91e65f0-dff7-42ef-bbca-566aa1eb3e06" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model.py" beforeDir="false" afterPath="$PROJECT_DIR$/model.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/view.py" beforeDir="false" afterPath="$PROJECT_DIR$/view.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -176,7 +174,11 @@
       <workItem from="1797604099419" duration="10911000" />
       <workItem from="1797682792172" duration="947000" />
       <workItem from="1797697421787" duration="5382000" />
-      <workItem from="1797848390197" duration="3115000" />
+      <workItem from="1797848390197" duration="3506000" />
+      <workItem from="1797874236643" duration="385000" />
+      <workItem from="1797892622869" duration="75000" />
+      <workItem from="1797934780130" duration="4000" />
+      <workItem from="1797935375827" duration="321000" />
     </task>
     <servers />
   </component>
@@ -187,6 +189,6 @@
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$view.coverage" NAME="view Coverage Results" MODIFIED="1797616940706" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$test.coverage" NAME="test Coverage Results" MODIFIED="1797615963779" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$controller.coverage" NAME="controller Coverage Results" MODIFIED="1797615778391" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$main.coverage" NAME="main Coverage Results" MODIFIED="1797851966942" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$main.coverage" NAME="main Coverage Results" MODIFIED="1797935697860" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
