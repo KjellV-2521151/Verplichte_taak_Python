@@ -1,14 +1,11 @@
 import arcade
 from PIL import Image, ImageDraw, ImageFont
-from model import Gamemodel
-from math import sqrt
 
 
 
 class button(arcade.Sprite):
     def __init__(self, breedte:int, hoogte:int,tekst:str, kleurbackgroundbutton:tuple, kleurfrontbutton:tuple):
         super().__init__()
-        model = Gamemodel()
         self.breedte = breedte
         self.hoogte = hoogte
         self.tekst = tekst
@@ -42,12 +39,10 @@ class dopje(arcade.Sprite):
 
 
 
-class GameView(arcade.View):
+class GameView:
 
-    def __init__(self, model, controller):
-        super().__init__()
+    def __init__(self, model):
 
-        self.controller = controller
         self.model = model
         self.background_color = arcade.color.WHITE
 
@@ -67,8 +62,6 @@ class GameView(arcade.View):
 
     def on_draw(self):
 
-        self.clear()
-
         if self.model.spel_gestart:
             self.teken_spel()
 
@@ -77,7 +70,6 @@ class GameView(arcade.View):
 
     def teken_spel(self):
         """ spel tekenen"""
-        self.clear()
         self.dopjes.draw()
 
 
@@ -87,46 +79,21 @@ class GameView(arcade.View):
         """ tekenen van het startscherm"""
         self.buttons.draw()
 
-
-
-
-    def on_mouse_press(self, x, y, button, modifiers):
-
-        if button == arcade.MOUSE_BUTTON_LEFT:
-
-            if not self.model.spel_gestart:
-                if self.button1.collides_with_point((x, y)):
-                    self.controller.start_spel()
-
-            for i, sprite in enumerate(self.dopjes):
-                afstand = sqrt((sprite.center_x - x) ** 2 + (sprite.center_y - y) ** 2)
-                if afstand <= 30 and self.model.dopjes[i].aan_de_beurt:
-                    self.model.dopjes[i].lancering_begonnen = True
-                    self.controller.start_trekken(x, y, self.model.dopjes[i])
-
-
-    def on_mouse_release(self, x, y, button, modifiers):
-
-        if button == arcade.MOUSE_BUTTON_LEFT:
-            dopje = self.model.geselecteerd_dopje
-
-            if dopje is not None and dopje.lancering_begonnen:
-                self.controller.stop_trekken(x,y)
-                self.model.beurtregeling()
+    def startknop_geraakt(self, x, y):
+        return self.button1.collides_with_point((x, y))
 
     def on_update(self, delta_time):
 
         if self.model.spel_gestart:
+            self.flikker_tijd += delta_time * 1.2
             for i, sprite in enumerate(self.dopjes):
                 modeldopje = self.model.dopjes[i]
-                modeldopje.update()
-                sprite.position = (modeldopje.dopje_x,modeldopje.dopje_y)
-                self.flikker_tijd += delta_time*0.3
+                sprite.position = (modeldopje.dopje_x, modeldopje.dopje_y)
                 self.flikker_dopje_aan_beurt(sprite, modeldopje)
 
     def flikker_dopje_aan_beurt(self, sprite, modeldopje):
 
-        if modeldopje.aan_de_beurt:
+        if self.model.is_aan_de_beurt(modeldopje):
 
             if self.flikker_tijd % 1 < 0.5:
                 sprite.color = arcade.color.DARK_BLUE
@@ -136,4 +103,3 @@ class GameView(arcade.View):
 
         else:
             sprite.color = arcade.color.BLUE
-

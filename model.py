@@ -1,5 +1,8 @@
 from math import sqrt
 
+BREEDTE = 1000
+HOOGTE = 600
+DOP_STRAAL = 30
 
 class Gamemodel:
     def __init__(self):
@@ -7,19 +10,56 @@ class Gamemodel:
         self.dopjes = [Dopjesmodel(200,200), Dopjesmodel(400,200), Dopjesmodel(600,200), Dopjesmodel(800,200)]
         self.geselecteerd_dopje = None
         self.beurt = 0
-        self.dopjes[0].aan_de_beurt = True
+
+    def start_spel(self):
+        self.spel_gestart = True
+
+    def update(self, delta_time):
+        if self.spel_gestart:
+            for dopje in self.dopjes:
+                dopje.update()
+
+    def selecteer_dopje(self, x, y):
+
+        for dopje in self.dopjes:
+            afstand = sqrt((dopje.dopje_x - x) ** 2 + (dopje.dopje_y - y) ** 2)
+
+            if afstand <= DOP_STRAAL and self.is_aan_de_beurt(dopje):
+                self.start_trekken(x, y, dopje)
+
+    def start_trekken(self,x,y, dopje):
+        self.geselecteerd_dopje = dopje
+        dopje.lancering_begonnen = True
+        dopje.xdopjebegin = x
+        dopje.ydopjebegin = y
+
+        dopje.muis_x = x
+        dopje.muis_y = y
+        print(dopje.muis_x, dopje.muis_y)
+
+    def stop_trekken(self,x,y):
+        dopje = self.geselecteerd_dopje
+        dopje.xdopjeend = x
+        dopje.ydopjeend = y
+
+        dopje.lancering_begonnen = False
+        dopje.bereken_trekafstand()
+
+        self.geselecteerd_dopje = None
+        print(dopje.xdopjeend, dopje.ydopjeend )
+
+    def laat_los(self, x, y):
+        if self.geselecteerd_dopje is not None:
+            self.stop_trekken(x, y)
+            self.beurtregeling()
+
+    def is_aan_de_beurt(self, dopje):
+        return dopje is self.dopjes[self.beurt]
 
     def beurtregeling(self):
-
-        self.dopjes[self.beurt].aan_de_beurt = False
-
         self.beurt += 1
         if self.beurt == len(self.dopjes):
             self.beurt = 0
-
-        self.dopjes[self.beurt].aan_de_beurt = True
-        print(self.beurt)
-
 
 
 
@@ -43,7 +83,7 @@ class Dopjesmodel:
         self.muis_x = 0
         self.muis_y = 0
 
-        self.aan_de_beurt = False
+        self.wrijving = 0.95
 
     def bereken_trekafstand(self):
         self.snelheid_x = self.xdopjebegin - self.xdopjeend
@@ -54,8 +94,8 @@ class Dopjesmodel:
         self.dopje_x += self.snelheid_x * 0.1
         self.dopje_y += self.snelheid_y * 0.1
 
-        self.snelheid_x *= 0.98
-        self.snelheid_y *= 0.98
+        self.snelheid_x *= self.wrijving
+        self.snelheid_y *= self.wrijving
 
         if abs(self.snelheid_x) < 0.5:
             self.snelheid_x = 0
@@ -63,13 +103,10 @@ class Dopjesmodel:
         if abs(self.snelheid_y) < 0:
             self.snelheid_y = 0
 
-        if self.dopje_x <= 30 or self.dopje_x >= 970:
+        if self.dopje_x <= DOP_STRAAL or self.dopje_x >= BREEDTE-DOP_STRAAL:
             self.snelheid_x = -self.snelheid_x
-        if self.dopje_y <= 30 or self.dopje_y >= 570:
+        if self.dopje_y <= DOP_STRAAL or self.dopje_y >= HOOGTE-DOP_STRAAL:
             self.snelheid_y = -self.snelheid_y
-
-
-
 
 
 

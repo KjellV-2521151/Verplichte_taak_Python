@@ -1,28 +1,39 @@
-class Gamecontroller:
-    def __init__(self, model):
+import arcade
+from model import BREEDTE, HOOGTE
+
+
+class Gamecontroller(arcade.Window):
+    def __init__(self, model, view):
         self.model = model
-    def start_spel(self):
-        self.model.spel_gestart = True
+        self.Gameview = view
+        super().__init__(BREEDTE, HOOGTE, "Game", pixel_perfect=True, resizable=False)
+        arcade.set_background_color(arcade.color.WHITE)
 
-    def start_trekken(self,x,y, dopje):
-        self.model.geselecteerd_dopje = dopje
-        dopje.lancering_begonnen = True
-        dopje.xdopjebegin = x
-        dopje.ydopjebegin = y
+    def on_draw(self):
+        self.clear()
+        self.Gameview.on_draw()
 
-        dopje.muis_x = x
-        dopje.muis_y = y
-        print(dopje.muis_x, dopje.muis_y)
+    def on_update(self, delta_time):
+        self.model.update(delta_time)
+        self.Gameview.on_update(delta_time)
 
-    def stop_trekken(self,x,y):
-        dopje = self.model.geselecteerd_dopje
-        dopje.xdopjeend = x
-        dopje.ydopjeend = y
+    def on_mouse_press(self, x, y, button, modifiers):
 
-        dopje.lancering_begonnen = False
-        dopje.bereken_trekafstand()
+        if button == arcade.MOUSE_BUTTON_LEFT:
 
-        self.model.geselecteerd_dopje = None
-        print(dopje.xdopjeend, dopje.ydopjeend )
+            if not self.model.spel_gestart:
+                if self.Gameview.startknop_geraakt(x, y):
+                    self.model.start_spel()
+
+            else:
+                self.model.selecteer_dopje(x, y)
+
+
+    def on_mouse_release(self, x, y, button, modifiers):
+
+        if button == arcade.MOUSE_BUTTON_LEFT:
+            self.model.laat_los(x, y)
+
+
 
 
