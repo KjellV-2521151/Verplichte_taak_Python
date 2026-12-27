@@ -109,5 +109,5 @@ class Dopjesmodel:
             self.snelheid_y = -self.snelheid_y
 
 
-
+# zwatte
 
