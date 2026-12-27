@@ -1,5 +1,5 @@
 import arcade
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 from model import DOP_STRAAL, FLESJE_STRAAL
 
 
@@ -36,18 +36,52 @@ class mat (arcade.Sprite):
     def __init__(self):
         super().__init__()
 
-        afbeelding = Image.new("RGBA", (800, 500), (0, 0, 0, 0))
+        afbeelding = Image.new("RGBA", (1000, 500), (0, 0, 0, 0))
         draw = ImageDraw.Draw(afbeelding)
 
-        draw.rectangle([(-53, -28), (831, 514)], fill="#ffe95c", outline="#1d1d1b", width=2)
-        draw.rectangle([(15, 15), (785, 485)], fill="#000000", outline="#1d1d1b", width=2)
-        draw.rounded_rectangle([(16, 200), (85, 300)], radius=10, fill="#ea3434", outline="#dc3a3b", width=4)
+        # Canvas: 1000 x 500 pixels
+        draw.rectangle([(-29, -15), (1000, 527)], fill="#ffe95c", outline="#1d1d1b", width=2)
+        draw.rectangle([(15, 15), (985, 485)], fill="#000000", outline="#1d1d1b", width=2)
+        draw.rounded_rectangle([(15, 200), (75, 300)], radius=10, fill="#ea3434", outline="#dc3a3b", width=4)
         draw.polygon([(60, 15), (15, 60), (15, 15)], fill="#fae964", outline="#fae964", width=5)
         draw.polygon([(60, 485), (15, 440), (15, 485)], fill="#fae964", outline="#fae964", width=5)
-        draw.polygon([(740, 15), (785, 60), (785, 15)], fill="#fae964", outline="#fae964", width=5)
-        draw.polygon([(740, 485), (785, 440), (785, 485)], fill="#fae964", outline="#fae964", width=5)
-        draw.rounded_rectangle([(715, 200), (784, 300)], radius=10, fill="#ea3434", outline="#dc3a3b", width=4)
+        draw.polygon([(940, 15), (985, 60), (985, 15)], fill="#fae964", outline="#fae964", width=5)
+        draw.polygon([(940, 485), (985, 440), (985, 485)], fill="#fae964", outline="#fae964", width=5)
+        draw.rounded_rectangle([(925, 200), (985, 300)], radius=10, fill="#ea3434", outline="#dc3a3b", width=4)
 
+        self.texture = arcade.Texture(afbeelding)
+
+class zone1 (arcade.Sprite):
+    def __init__(self, spiegelen = False):
+        super().__init__()
+        afbeelding = Image.new("RGBA", (140, 350), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(afbeelding)
+        draw.polygon([(5, 33), (50, 0), (140, 175), (50, 350), (5, 317)], fill="white", outline="black", width=3)
+        if spiegelen:
+            afbeelding = ImageOps.mirror(afbeelding)
+        self.color = arcade.color.YELLOW
+        self.texture = arcade.Texture(afbeelding)
+
+class zone2 (arcade.Sprite):
+    def __init__(self, spiegelen = False):
+        super().__init__()
+        afbeelding = Image.new("RGBA", (120, 284), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(afbeelding)
+        draw.polygon([(5, 77), (118, 0), (118, 284), (5, 207)], fill="white", outline="black", width=3)
+        if spiegelen:
+            afbeelding = ImageOps.mirror(afbeelding)
+        self.color = arcade.color.YELLOW
+        self.texture = arcade.Texture(afbeelding)
+
+class zone3 (arcade.Sprite):
+    def __init__(self, spiegelen = False):
+        super().__init__()
+        afbeelding = Image.new("RGBA", (100, 130), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(afbeelding)
+        draw.polygon([(5, 65), (98, 0), (98, 130)], fill="white", outline="black", width=3)
+        if spiegelen:
+            afbeelding = ImageOps.mirror(afbeelding)
+        self.color = arcade.color.YELLOW
         self.texture = arcade.Texture(afbeelding)
 
 class dopje(arcade.Sprite):
@@ -75,9 +109,32 @@ class GameView:
         self.background_color = arcade.color.WHITE
 
         self.mat = mat()
-        self.mat.position = (500, 300)
+        self.mat.position = (600, 300)
 
+        self.zones = arcade.SpriteList()
+        self.zone1links = zone1()
+        self.zone1links.position = (460, 300)
+        self.zones.append(self.zone1links)
 
+        self.zone2links = zone2()
+        self.zone2links.position = (335, 300)
+        self.zones.append(self.zone2links)
+
+        self.zone3links = zone3()
+        self.zone3links.position = (230, 300)
+        self.zones.append(self.zone3links)
+
+        self.zone1rechts = zone1(spiegelen = True)
+        self.zone1rechts.position = (740, 300)
+        self.zones.append(self.zone1rechts)
+
+        self.zone2rechts = zone2(spiegelen = True)
+        self.zone2rechts.position = (865, 300)
+        self.zones.append(self.zone2rechts)
+
+        self.zone3rechts = zone3(spiegelen = True)
+        self.zone3rechts.position = (970, 300)
+        self.zones.append(self.zone3rechts)
 
         self.button1 = button(300, 70, "Start", (128, 128, 128), (139, 0, 0))
         self.button1.position = (500, 300)
@@ -111,6 +168,7 @@ class GameView:
     def teken_spel(self):
         """ spel tekenen"""
         arcade.draw_sprite(self.mat)
+        self.zones.draw()
         self.dopjes.draw()
         self.flesjes.draw()
         self.teken_treklijn()

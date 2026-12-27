@@ -1,6 +1,6 @@
 from math import sqrt
 
-BREEDTE = 1000
+BREEDTE = 1200
 HOOGTE = 600
 DOP_STRAAL = 15
 FLESJE_STRAAL = 20
@@ -8,8 +8,8 @@ FLESJE_STRAAL = 20
 class Gamemodel:
     def __init__(self):
         self.spel_gestart = False
-        self.dopjes = [Dopjesmodel(125,100), Dopjesmodel(125,500), Dopjesmodel(875,100), Dopjesmodel(875,500)]
-        self.flesjes = [Flesje(175, 260), Flesje(175, 340), Flesje(825, 260), Flesje(825, 340)]
+        self.dopjes = [Dopjesmodel(135,90), Dopjesmodel(135,510), Dopjesmodel(1065,90), Dopjesmodel(1065,510)]
+        self.flesjes = [Flesje(165, 260), Flesje(165, 340), Flesje(1035, 260), Flesje(1035, 340)]
         self.geselecteerd_dopje = None
         self.beurt = 0
 
