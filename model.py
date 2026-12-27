@@ -2,12 +2,14 @@ from math import sqrt
 
 BREEDTE = 1000
 HOOGTE = 600
-DOP_STRAAL = 30
+DOP_STRAAL = 15
+FLESJE_STRAAL = 20
 
 class Gamemodel:
     def __init__(self):
         self.spel_gestart = False
-        self.dopjes = [Dopjesmodel(200,200), Dopjesmodel(200,400), Dopjesmodel(800,200), Dopjesmodel(800,400)]
+        self.dopjes = [Dopjesmodel(125,100), Dopjesmodel(125,500), Dopjesmodel(875,100), Dopjesmodel(875,500)]
+        self.flesjes = [Flesje(175, 260), Flesje(175, 340), Flesje(825, 260), Flesje(825, 340)]
         self.geselecteerd_dopje = None
         self.beurt = 0
 
@@ -84,7 +86,19 @@ class Gamemodel:
                         dopje2.snelheid_x = dopje1.snelheid_x/1.5
                         dopje2.snelheid_y = dopje1.snelheid_y/1.5
 
+        for i in range(len(self.flesjes)):
+            for j in range(len(self.dopjes)):
+                flesje = self.flesjes[i]
+                dopje = self.dopjes[j]
+                afstand = sqrt((flesje.flesje_x - dopje.dopje_x) ** 2 + (flesje.flesje_y - dopje.dopje_y) ** 2)
+                if afstand <= DOP_STRAAL+20:
+                    if afstand > 0:
+                        overlapping = 2 * DOP_STRAAL - afstand
 
+                        dopje.dopje_x -= (flesje.flesje_x - dopje.dopje_x) / afstand * overlapping / 2
+                        dopje.dopje_y -= (flesje.flesje_y - dopje.dopje_y) / afstand * overlapping / 2
+                        dopje.snelheid_x = -dopje.snelheid_x
+                        dopje.snelheid_y = -dopje.snelheid_y
 
 
 class Dopjesmodel:
@@ -114,8 +128,8 @@ class Dopjesmodel:
         self.afstand = sqrt((self.snelheid_x)**2 + (self.snelheid_y)**2)
 
     def update(self):
-        self.dopje_x += self.snelheid_x * 0.1
-        self.dopje_y += self.snelheid_y * 0.1
+        self.dopje_x += self.snelheid_x * 0.2
+        self.dopje_y += self.snelheid_y * 0.2
 
         self.snelheid_x *= self.wrijving
         self.snelheid_y *= self.wrijving
@@ -133,3 +147,7 @@ class Dopjesmodel:
 
 
 
+class Flesje:
+    def __init__(self, x, y):
+        self.flesje_x = x
+        self.flesje_y = y
