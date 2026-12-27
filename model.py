@@ -18,6 +18,7 @@ class Gamemodel:
         if self.spel_gestart:
             for dopje in self.dopjes:
                 dopje.update()
+            self.CheckBotsingen()
 
     def selecteer_dopje(self, x, y):
 
@@ -62,6 +63,28 @@ class Gamemodel:
             self.beurt = 0
 
 
+    def CheckBotsingen(self):
+        for i in range(len(self.dopjes)):
+            for j in range(i+1, len(self.dopjes)):
+                dopje1 = self.dopjes[i]
+                dopje2 = self.dopjes[j]
+                afstand = sqrt((dopje1.dopje_x - dopje2.dopje_x) ** 2 + (dopje1.dopje_y - dopje2.dopje_y) ** 2)
+                if afstand <= 2*DOP_STRAAL:
+                    if afstand > 0:
+                        overlapping = 2 * DOP_STRAAL - afstand
+
+                        dopje1.dopje_x -= (dopje2.dopje_x - dopje1.dopje_x) / afstand * overlapping / 2
+                        dopje1.dopje_y -= (dopje2.dopje_y - dopje1.dopje_y) / afstand * overlapping / 2
+
+                    if dopje1.snelheid_x == 0 and dopje1.snelheid_y == 0:
+                        dopje1.snelheid_x = dopje2.snelheid_x/1.5
+                        dopje1.snelheid_y = dopje2.snelheid_y/1.5
+
+                    else:
+                        dopje2.snelheid_x = dopje1.snelheid_x/0.5
+                        dopje2.snelheid_y = dopje1.snelheid_y/0.5
+
+
 
 
 class Dopjesmodel:
@@ -100,7 +123,7 @@ class Dopjesmodel:
         if abs(self.snelheid_x) < 0.5:
             self.snelheid_x = 0
 
-        if abs(self.snelheid_y) < 0:
+        if abs(self.snelheid_y) < 0.5:
             self.snelheid_y = 0
 
         if self.dopje_x <= DOP_STRAAL or self.dopje_x >= BREEDTE-DOP_STRAAL:
@@ -109,5 +132,4 @@ class Dopjesmodel:
             self.snelheid_y = -self.snelheid_y
 
 
-# zwatte
 
