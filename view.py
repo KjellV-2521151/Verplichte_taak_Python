@@ -26,6 +26,19 @@ class button(arcade.Sprite):
         draw.text((breedte/2, hoogte/2), self.tekst, fill=(255,255,255), font_color=arcade.color.WHITE, font=font,anchor="mm")
 
         self.texture = arcade.Texture(afbeelding)
+class mat (arcade.Sprite):
+    # Canvas: 800 x 500 pixels
+    afbeelding = Image.new("RGBA",(800,500), (0,0,0,0))
+    draw = ImageDraw.Draw(afbeelding)
+
+    draw.rectangle( [(-53, -28), (831, 514)],fill="#ffe95c", outline="#1d1d1b",width=2)
+    draw.rectangle([(15, 15), (785, 485)], fill="#000000", outline="#1d1d1b", width=2)
+    draw.rounded_rectangle( [(16, 200), (85, 300)],radius=10, fill="#ea3434",outline="#dc3a3b",width=4)
+    draw.polygon( [(60, 15), (15, 60), (15, 15)],fill="#fae964", outline="#fae964",width=5)
+    draw.polygon([(60, 485), (15, 440), (15, 485)],fill="#fae964",outline="#fae964",width=5)
+    draw.polygon([(740, 15), (785, 60), (785, 15)],fill="#fae964",outline="#fae964",width=5)
+    draw.polygon([(740, 485), (785, 440), (785, 485)],fill="#fae964",outline="#fae964",width=5)
+    draw.rounded_rectangle([(715, 200), (784, 300)],radius=10,fill="#ea3434", outline="#dc3a3b",width=4)
 
 
 class dopje(arcade.Sprite):

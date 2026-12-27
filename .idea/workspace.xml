@@ -5,8 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d91e65f0-dff7-42ef-bbca-566aa1eb3e06" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/TEST.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model.py" beforeDir="false" afterPath="$PROJECT_DIR$/model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/view.py" beforeDir="false" afterPath="$PROJECT_DIR$/view.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,61 +33,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000640696218033" />
-      <entry key="MS500" value="1.1449874573183658" />
-      <entry key="S2" value="1.6243946037284736" />
-      <entry key="S5" value="2.0347885602010995" />
-      <entry key="S10" value="2.555750842150424" />
-      <entry key="S30" value="3.342891889509828" />
-      <entry key="S60" value="3.7961025242213298" />
-      <entry key="M2" value="5.650491943194603" />
-      <entry key="M5" value="15.5140582462775" />
-      <entry key="M10" value="32.27525347888496" />
-      <entry key="M15" value="44.438918113665494" />
-      <entry key="M30" value="63.81461648692995" />
-      <entry key="H1" value="77.76549418563756" />
-      <entry key="H2" value="86.53168632672102" />
-      <entry key="H4" value="104.37916788707398" />
-      <entry key="D1" value="520.144266514378" />
-      <entry key="W1" value="884.6032480980853" />
+      <entry key="MS100" value="1.0000000001494105" />
+      <entry key="MS500" value="1.0112340195684697" />
+      <entry key="S2" value="1.6249678153130085" />
+      <entry key="S5" value="3.3324796594932944" />
+      <entry key="S10" value="5.130017854172819" />
+      <entry key="S30" value="7.568992253052008" />
+      <entry key="S60" value="9.852725717804747" />
+      <entry key="M2" value="14.161931010953543" />
+      <entry key="M5" value="24.152440487370576" />
+      <entry key="M10" value="39.39896140364297" />
+      <entry key="M15" value="52.85276444825716" />
+      <entry key="M30" value="78.9766596501424" />
+      <entry key="H1" value="101.16630164480657" />
+      <entry key="H2" value="116.19115098483717" />
+      <entry key="H4" value="137.35208768779185" />
+      <entry key="D1" value="554.2459497960061" />
+      <entry key="W1" value="921.6619900869249" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="1.2028892237169576E-179" />
-      <entry key="M5" value="4.13625556675899E-72" />
-      <entry key="M10" value="3.158422990055271E-36" />
-      <entry key="M15" value="3.1696151981815686E-24" />
-      <entry key="M30" value="3.731330010486668E-12" />
-      <entry key="H1" value="4.630723604482886E-6" />
-      <entry key="H2" value="0.0062175185707358345" />
-      <entry key="H4" value="0.28443105871195845" />
-      <entry key="D1" value="8.777423857158295" />
-      <entry key="W1" value="16.23394788463502" />
+      <entry key="MS500" value="1.0823564417225491E-81" />
+      <entry key="S2" value="5.735781205236707E-21" />
+      <entry key="S5" value="8.00639535470763E-9" />
+      <entry key="S10" value="8.948986448837674E-5" />
+      <entry key="S30" value="0.05352004382101272" />
+      <entry key="S60" value="0.4806171178864086" />
+      <entry key="M2" value="2.033325617175434" />
+      <entry key="M5" value="5.604701954760391" />
+      <entry key="M10" value="8.119933046701428" />
+      <entry key="M15" value="9.2275788899762" />
+      <entry key="M30" value="10.510383724715771" />
+      <entry key="H1" value="11.227132094158705" />
+      <entry key="H2" value="11.611941366445885" />
+      <entry key="H4" value="12.07341264401438" />
+      <entry key="D1" value="20.67973671354609" />
+      <entry key="W1" value="28.21212908655823" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7320904044046767" />
-      <entry key="MS500" value="1.0761199670756671" />
-      <entry key="S2" value="1.5996829176707508" />
-      <entry key="S5" value="2.022433386253484" />
-      <entry key="S10" value="2.5480395028842437" />
-      <entry key="S30" value="3.3395304615734074" />
-      <entry key="S60" value="3.792747518279244" />
-      <entry key="M2" value="5.634925747160152" />
-      <entry key="M5" value="15.457799582529475" />
-      <entry key="M10" value="32.2056775754168" />
-      <entry key="M15" value="44.37437369923965" />
-      <entry key="M30" value="63.76892906613641" />
-      <entry key="H1" value="77.73811899405077" />
-      <entry key="H2" value="86.52285665398192" />
-      <entry key="H4" value="104.65506544483831" />
-      <entry key="D1" value="528.9168874552382" />
-      <entry key="W1" value="900.8360920467178" />
+      <entry key="MS100" value="8.61803257408805E-9" />
+      <entry key="MS500" value="0.026468645978931678" />
+      <entry key="S2" value="0.7962516926289249" />
+      <entry key="S5" value="2.6362413919246723" />
+      <entry key="S10" value="4.601877429499233" />
+      <entry key="S30" value="7.36853855562707" />
+      <entry key="S60" value="10.178428713414563" />
+      <entry key="M2" value="16.09039927700574" />
+      <entry key="M5" value="29.68514716649276" />
+      <entry key="M10" value="47.45349804253735" />
+      <entry key="M15" value="62.018343192051546" />
+      <entry key="M30" value="89.43832078077389" />
+      <entry key="H1" value="112.36173126402134" />
+      <entry key="H2" value="127.78482225020389" />
+      <entry key="H4" value="149.41505786962253" />
+      <entry key="D1" value="574.9205349284574" />
+      <entry key="W1" value="949.8729614541235" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -98,33 +99,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.controller.executor&quot;: &quot;Run&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.view.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Kjell/Python_arcade_project/Verplichte_taak_Python/assets&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.TEST.executor": "Run",
+    "Python.controller.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.test.executor": "Run",
+    "Python.view.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Kjell/Python_arcade_project/Verplichte_taak_Python/assets",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Kjell\Python_arcade_project\Verplichte_taak_Python\assets" />
@@ -144,9 +146,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -196,9 +198,11 @@
     <option name="version" value="3" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$view.coverage" NAME="view Coverage Results" MODIFIED="1797616940706" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$main.coverage" NAME="main Coverage Results" MODIFIED="1798383466459" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$TEST.coverage" NAME="TEST Coverage Results" MODIFIED="1798383589377" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$test.coverage" NAME="test Coverage Results" MODIFIED="1797615963779" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$controller.coverage" NAME="controller Coverage Results" MODIFIED="1797615778391" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$main.coverage" NAME="main Coverage Results" MODIFIED="1798382914626" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$view.coverage" NAME="view Coverage Results" MODIFIED="1797616940706" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
