@@ -7,7 +7,7 @@ DOP_STRAAL = 30
 class Gamemodel:
     def __init__(self):
         self.spel_gestart = False
-        self.dopjes = [Dopjesmodel(200,200), Dopjesmodel(400,200), Dopjesmodel(600,200), Dopjesmodel(800,200)]
+        self.dopjes = [Dopjesmodel(200,200), Dopjesmodel(200,400), Dopjesmodel(800,200), Dopjesmodel(800,400)]
         self.geselecteerd_dopje = None
         self.beurt = 0
 
@@ -81,8 +81,8 @@ class Gamemodel:
                         dopje1.snelheid_y = dopje2.snelheid_y/1.5
 
                     else:
-                        dopje2.snelheid_x = dopje1.snelheid_x/0.5
-                        dopje2.snelheid_y = dopje1.snelheid_y/0.5
+                        dopje2.snelheid_x = dopje1.snelheid_x/1.5
+                        dopje2.snelheid_y = dopje1.snelheid_y/1.5
 
 
 
