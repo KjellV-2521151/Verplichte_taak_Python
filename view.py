@@ -29,7 +29,7 @@ class button(arcade.Sprite):
 
 
 class dopje(arcade.Sprite):
-    def __init__(self, kleur):
+    def __init__(self):
         super().__init__()
         afbeelding = Image.new("RGBA", (65,65), (0,0,0,0))
         draw = ImageDraw.Draw(afbeelding)
@@ -56,7 +56,7 @@ class GameView:
         self.flikker_tijd = 0
 
         for i in range(len(self.model.dopjes)):
-            self.dopje = dopje("blue")
+            self.dopje = dopje()
             self.dopjes.append(self.dopje)
             self.dopje.position = (self.model.dopjes[i].dopje_x,self.model.dopjes[i].dopje_y)
 
@@ -85,7 +85,7 @@ class GameView:
     def on_update(self, delta_time):
 
         if self.model.spel_gestart:
-            self.flikker_tijd += delta_time * 1.2
+            self.flikker_tijd = (self.flikker_tijd + delta_time*1.2) % 1
             for i, sprite in enumerate(self.dopjes):
                 modeldopje = self.model.dopjes[i]
                 sprite.position = (modeldopje.dopje_x, modeldopje.dopje_y)
@@ -95,7 +95,7 @@ class GameView:
 
         if self.model.is_aan_de_beurt(modeldopje):
 
-            if self.flikker_tijd % 1 < 0.5:
+            if self.flikker_tijd< 0.5:
                 sprite.color = arcade.color.DARK_BLUE
 
             else:
