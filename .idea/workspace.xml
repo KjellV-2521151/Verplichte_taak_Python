@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d91e65f0-dff7-42ef-bbca-566aa1eb3e06" name="Changes" comment="" />
+    <list default="true" id="d91e65f0-dff7-42ef-bbca-566aa1eb3e06" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model.py" beforeDir="false" afterPath="$PROJECT_DIR$/model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/view.py" beforeDir="false" afterPath="$PROJECT_DIR$/view.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -29,61 +34,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000002" />
-      <entry key="MS500" value="1.0007677283239236" />
-      <entry key="S2" value="1.2150462865225733" />
-      <entry key="S5" value="2.1110398680417526" />
-      <entry key="S10" value="3.4370778817726864" />
-      <entry key="S30" value="7.208100168729281" />
-      <entry key="S60" value="12.556572343235379" />
-      <entry key="M2" value="22.4294480444384" />
-      <entry key="M5" value="43.11545314813916" />
-      <entry key="M10" value="67.45575900440353" />
-      <entry key="M15" value="91.54104149466674" />
-      <entry key="M30" value="163.00541466031098" />
-      <entry key="H1" value="262.4459390154513" />
-      <entry key="H2" value="354.8823868942943" />
-      <entry key="H4" value="429.5831619134627" />
-      <entry key="D1" value="891.8211824535751" />
-      <entry key="W1" value="1283.1067144907197" />
+      <entry key="MS100" value="1.0000221429277765" />
+      <entry key="MS500" value="1.175433663234616" />
+      <entry key="S2" value="2.1108210260485034" />
+      <entry key="S5" value="2.895717584779129" />
+      <entry key="S10" value="3.687070528166545" />
+      <entry key="S30" value="6.2700206858764735" />
+      <entry key="S60" value="10.41358770095668" />
+      <entry key="M2" value="16.9017569723506" />
+      <entry key="M5" value="32.98123633666391" />
+      <entry key="M10" value="52.13457015579659" />
+      <entry key="M15" value="68.29712457063688" />
+      <entry key="M30" value="122.23798266949554" />
+      <entry key="H1" value="225.52310619329876" />
+      <entry key="H2" value="349.0531824977804" />
+      <entry key="H4" value="458.31796365844673" />
+      <entry key="D1" value="960.4322194029713" />
+      <entry key="W1" value="1369.4843623906027" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="6.651775312107201E-247" />
-      <entry key="S5" value="3.3820110978102635E-99" />
-      <entry key="S10" value="5.815506080996165E-50" />
-      <entry key="S30" value="3.8744051402979185E-17" />
-      <entry key="S60" value="6.253291919840284E-9" />
-      <entry key="M2" value="8.495568439335722E-5" />
-      <entry key="M5" value="0.03675533093942715" />
-      <entry key="M10" value="0.4174481000431297" />
-      <entry key="M15" value="1.1603297209507129" />
-      <entry key="M30" value="4.129010785145897" />
-      <entry key="H1" value="8.751482658295007" />
-      <entry key="H2" value="13.117222000645299" />
-      <entry key="H4" value="16.373821445378567" />
-      <entry key="D1" value="27.66091044409841" />
-      <entry key="W1" value="36.0203682646467" />
+      <entry key="MS100" value="4.645022848865613E-60" />
+      <entry key="MS500" value="1.359557471582717E-12" />
+      <entry key="S2" value="0.0010798150911330744" />
+      <entry key="S5" value="0.06506384985525701" />
+      <entry key="S10" value="0.2550761713734195" />
+      <entry key="S30" value="0.6373293983677715" />
+      <entry key="S60" value="0.9054153257221426" />
+      <entry key="M2" value="1.7448257696857647" />
+      <entry key="M5" value="4.445579921158415" />
+      <entry key="M10" value="6.950997593509085" />
+      <entry key="M15" value="8.466114320932302" />
+      <entry key="M30" value="11.86307794838068" />
+      <entry key="H1" value="17.205282261679706" />
+      <entry key="H2" value="23.291225621772455" />
+      <entry key="H4" value="28.344527902013905" />
+      <entry key="D1" value="41.84863671241661" />
+      <entry key="W1" value="50.873443454077425" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8888426811665704" />
-      <entry key="MS500" value="0.9774594107085437" />
-      <entry key="S2" value="1.2078748615805748" />
-      <entry key="S5" value="2.1057457838462272" />
-      <entry key="S10" value="3.4298403953108965" />
-      <entry key="S30" value="7.159031665090868" />
-      <entry key="S60" value="12.468032106047225" />
-      <entry key="M2" value="22.322176968935786" />
-      <entry key="M5" value="43.06146054540602" />
-      <entry key="M10" value="67.79554172390587" />
-      <entry key="M15" value="92.6255019575888" />
-      <entry key="M30" value="167.06021622970854" />
-      <entry key="H1" value="271.13483833079346" />
-      <entry key="H2" value="367.95631951501036" />
-      <entry key="H4" value="445.9306035611901" />
-      <entry key="D1" value="919.4737629162859" />
-      <entry key="W1" value="1319.125438943446" />
+      <entry key="MS100" value="0.02061817095056573" />
+      <entry key="MS500" value="0.5572554060991892" />
+      <entry key="S2" value="1.7849440381121764" />
+      <entry key="S5" value="2.756313662843978" />
+      <entry key="S10" value="3.7842984140955678" />
+      <entry key="S30" value="6.804620899972151" />
+      <entry key="S60" value="11.235853012634497" />
+      <entry key="M2" value="18.57632693207216" />
+      <entry key="M5" value="37.367653879116254" />
+      <entry key="M10" value="59.03814391795693" />
+      <entry key="M15" value="76.7203756334365" />
+      <entry key="M30" value="134.05671702097783" />
+      <entry key="H1" value="242.68172313298635" />
+      <entry key="H2" value="372.3058005818842" />
+      <entry key="H4" value="486.6364182188729" />
+      <entry key="D1" value="1002.272156458807" />
+      <entry key="W1" value="1420.3560853958195" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -190,6 +195,8 @@
       <workItem from="1798383843833" duration="4043000" />
       <workItem from="1798388279060" duration="50000" />
       <workItem from="1798391953212" duration="3857000" />
+      <workItem from="1798407972730" duration="56000" />
+      <workItem from="1798455162063" duration="2920000" />
     </task>
     <servers />
   </component>
@@ -197,11 +204,10 @@
     <option name="version" value="3" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$main.coverage" NAME="main Coverage Results" MODIFIED="1798383737831" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$view.coverage" NAME="view Coverage Results" MODIFIED="1797616940706" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$test.coverage" NAME="test Coverage Results" MODIFIED="1797615963779" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$controller.coverage" NAME="controller Coverage Results" MODIFIED="1797615778391" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Verplichte_taak_Python$TEST.coverage" NAME="TEST Coverage Results" MODIFIED="1798383589377" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$main.coverage" NAME="main Coverage Results" MODIFIED="1798405307786" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Verplichte_taak_Python$main.coverage" NAME="main Coverage Results" MODIFIED="1798459125866" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

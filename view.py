@@ -1,6 +1,6 @@
 import arcade
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from model import DOP_STRAAL, FLESJE_STRAAL
+from model import DOP_STRAAL, FLESJE_STRAAL, BREEDTE, HOOGTE
 
 
 
@@ -109,7 +109,7 @@ class GameView:
         self.background_color = arcade.color.WHITE
 
         self.mat = mat()
-        self.mat.position = (600, 300)
+        self.mat.position = (BREEDTE/2, HOOGTE/2)
 
         self.zones = arcade.SpriteList()
         self.zone1links = zone1()
@@ -137,7 +137,7 @@ class GameView:
         self.zones.append(self.zone3rechts)
 
         self.button1 = button(300, 70, "Start", (128, 128, 128), (139, 0, 0))
-        self.button1.position = (500, 300)
+        self.button1.position = (BREEDTE/2, HOOGTE/2)
 
         self.buttons = arcade.SpriteList()
         self.buttons.append(self.button1)
@@ -146,7 +146,7 @@ class GameView:
         self.flikker_tijd = 0
         self.flesjes = arcade.SpriteList()
 
-        for i in range(4):
+        for i in range(len(self.model.flesjes)):
             self.flesje = flesje()
             self.flesjes.append(self.flesje)
             self.flesje.position = (self.model.flesjes[i].flesje_x, self.model.flesjes[i].flesje_y)

@@ -1,5 +1,4 @@
 import arcade
-from pyglet.event import EVENT_HANDLE_STATE
 
 from model import BREEDTE, HOOGTE
 
@@ -37,9 +36,7 @@ class Gamecontroller(arcade.Window):
             self.model.laat_los(x, y)
 
     def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
-        if self.model.geselecteerd_dopje is not None:
-            self.model.geselecteerd_dopje.muis_x = x
-            self.model.geselecteerd_dopje.muis_y = y
+        self.model.sleep(x, y)
 
 
 

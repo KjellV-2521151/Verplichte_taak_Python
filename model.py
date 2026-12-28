@@ -12,6 +12,7 @@ class Gamemodel:
         self.flesjes = [Flesje(165, 260), Flesje(165, 340), Flesje(1035, 260), Flesje(1035, 340)]
         self.geselecteerd_dopje = None
         self.beurt = 0
+        self.wacht_op_stilstand = False
 
     def start_spel(self):
         self.spel_gestart = True
@@ -19,16 +20,25 @@ class Gamemodel:
     def update(self, delta_time):
         if self.spel_gestart:
             for dopje in self.dopjes:
-                dopje.update()
+                dopje.update(delta_time)
             self.CheckBotsingen()
+            if self.wacht_op_stilstand and self.alle_dopjes_stil():
+                self.wacht_op_stilstand = False
+                self.beurtregeling()
+
+    def alle_dopjes_stil(self):
+        for dopje in self.dopjes:
+            if not dopje.staat_stil():
+                return False
+        return True
 
     def selecteer_dopje(self, x, y):
+        if not self.wacht_op_stilstand:
+            for dopje in self.dopjes:
+                afstand = sqrt((dopje.dopje_x - x) ** 2 + (dopje.dopje_y - y) ** 2)
 
-        for dopje in self.dopjes:
-            afstand = sqrt((dopje.dopje_x - x) ** 2 + (dopje.dopje_y - y) ** 2)
-
-            if afstand <= DOP_STRAAL and self.is_aan_de_beurt(dopje):
-                self.start_trekken(x, y, dopje)
+                if afstand <= DOP_STRAAL and self.is_aan_de_beurt(dopje):
+                    self.start_trekken(x, y, dopje)
 
     def start_trekken(self,x,y, dopje):
         self.geselecteerd_dopje = dopje
@@ -38,7 +48,6 @@ class Gamemodel:
 
         dopje.muis_x = x
         dopje.muis_y = y
-        print(dopje.muis_x, dopje.muis_y)
 
     def stop_trekken(self,x,y):
         dopje = self.geselecteerd_dopje
@@ -49,12 +58,12 @@ class Gamemodel:
         dopje.bereken_trekafstand()
 
         self.geselecteerd_dopje = None
-        print(dopje.xdopjeend, dopje.ydopjeend )
 
     def laat_los(self, x, y):
         if self.geselecteerd_dopje is not None:
             self.stop_trekken(x, y)
-            self.beurtregeling()
+            self.wacht_op_stilstand = True
+
 
     def is_aan_de_beurt(self, dopje):
         return dopje is self.dopjes[self.beurt]
@@ -64,6 +73,10 @@ class Gamemodel:
         if self.beurt == len(self.dopjes):
             self.beurt = 0
 
+    def sleep(self, x, y):
+        if self.geselecteerd_dopje is not None:
+            self.geselecteerd_dopje.muis_x = x
+            self.geselecteerd_dopje.muis_y = y
 
     def CheckBotsingen(self):
         for i in range(len(self.dopjes)):
@@ -91,9 +104,9 @@ class Gamemodel:
                 flesje = self.flesjes[i]
                 dopje = self.dopjes[j]
                 afstand = sqrt((flesje.flesje_x - dopje.dopje_x) ** 2 + (flesje.flesje_y - dopje.dopje_y) ** 2)
-                if afstand <= DOP_STRAAL+20:
+                if afstand <= DOP_STRAAL+FLESJE_STRAAL:
                     if afstand > 0:
-                        overlapping = 2 * DOP_STRAAL - afstand
+                        overlapping =  DOP_STRAAL+FLESJE_STRAAL - afstand
 
                         dopje.dopje_x -= (flesje.flesje_x - dopje.dopje_x) / afstand * overlapping / 2
                         dopje.dopje_y -= (flesje.flesje_y - dopje.dopje_y) / afstand * overlapping / 2
@@ -127,12 +140,15 @@ class Dopjesmodel:
         self.snelheid_y = self.ydopjebegin - self.ydopjeend
         self.afstand = sqrt((self.snelheid_x)**2 + (self.snelheid_y)**2)
 
-    def update(self):
-        self.dopje_x += self.snelheid_x * 0.2
-        self.dopje_y += self.snelheid_y * 0.2
+    def staat_stil(self):
+        return self.snelheid_x == 0 and self.snelheid_y ==0
 
-        self.snelheid_x *= self.wrijving
-        self.snelheid_y *= self.wrijving
+    def update(self, delta_time):
+        self.dopje_x += self.snelheid_x * 12*delta_time
+        self.dopje_y += self.snelheid_y * 12*delta_time
+
+        self.snelheid_x *= self.wrijving ** (delta_time *60)
+        self.snelheid_y *= self.wrijving ** (delta_time *60)
 
         if abs(self.snelheid_x) < 0.5:
             self.snelheid_x = 0
