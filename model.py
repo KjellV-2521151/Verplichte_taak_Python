@@ -13,6 +13,8 @@ class Gamemodel:
         self.geselecteerd_dopje = None
         self.beurt = 0
         self.wacht_op_stilstand = False
+        self.ronde = 1
+        self.aantal_geschoten = 0
 
     def start_spel(self):
         self.spel_gestart = True
@@ -24,8 +26,16 @@ class Gamemodel:
             self.CheckBotsingen()
             if self.wacht_op_stilstand and self.alle_dopjes_stil():
                 self.wacht_op_stilstand = False
-                self.beurtregeling()
-
+                if self.aantal_geschoten == len(self.dopjes):
+                    self.einde_ronde()
+                else:
+                    self.beurtregeling()
+    def einde_ronde(self):
+        self.ronde += 1
+        self.aantal_geschoten = 0
+        self.beurt = 0
+        for dopje in self.dopjes:
+            dopje.terug_naar_start()
     def alle_dopjes_stil(self):
         for dopje in self.dopjes:
             if not dopje.staat_stil():
@@ -63,6 +73,7 @@ class Gamemodel:
         if self.geselecteerd_dopje is not None:
             self.stop_trekken(x, y)
             self.wacht_op_stilstand = True
+            self.aantal_geschoten += 1
 
 
     def is_aan_de_beurt(self, dopje):
@@ -118,6 +129,8 @@ class Dopjesmodel:
     def __init__(self,x,y):
         self.lancering_begonnen = False
 
+        self.start_x = x
+        self.start_y = y
         self.xdopjebegin = 0
         self.ydopjebegin = 0
         self.xdopjeend = 0
@@ -134,6 +147,10 @@ class Dopjesmodel:
         self.muis_y = 0
 
         self.wrijving = 0.95
+    def terug_naar_start(self):
+        self.dopje_x = self.start_x
+        self.dopje_y = self.start_y
+        
 
     def bereken_trekafstand(self):
         self.snelheid_x = self.xdopjebegin - self.xdopjeend
