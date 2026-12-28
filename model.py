@@ -4,17 +4,20 @@ BREEDTE = 1200
 HOOGTE = 600
 DOP_STRAAL = 15
 FLESJE_STRAAL = 20
+VOLGORDES = [[0, 2, 1, 3], [2, 0, 3, 1], [1,3,0,2],[3,1,2,0]]
 
 class Gamemodel:
     def __init__(self):
         self.spel_gestart = False
-        self.dopjes = [Dopjesmodel(135,90), Dopjesmodel(135,510), Dopjesmodel(1065,90), Dopjesmodel(1065,510)]
+        self.dopjes = [Dopjesmodel(135,90), Dopjesmodel(135,510), Dopjesmodel(1065,510), Dopjesmodel(1065,90)]
         self.flesjes = [Flesje(165, 260), Flesje(165, 340), Flesje(1035, 260), Flesje(1035, 340)]
         self.geselecteerd_dopje = None
         self.beurt = 0
+        self.volgorde = VOLGORDES[0]
         self.wacht_op_stilstand = False
         self.ronde = 1
         self.aantal_geschoten = 0
+
 
     def start_spel(self):
         self.spel_gestart = True
@@ -32,6 +35,7 @@ class Gamemodel:
                     self.beurtregeling()
     def einde_ronde(self):
         self.ronde += 1
+        self.volgorde = VOLGORDES[(self.ronde - 1) % len(VOLGORDES)]
         self.aantal_geschoten = 0
         self.beurt = 0
         for dopje in self.dopjes:
@@ -75,9 +79,8 @@ class Gamemodel:
             self.wacht_op_stilstand = True
             self.aantal_geschoten += 1
 
-
     def is_aan_de_beurt(self, dopje):
-        return dopje is self.dopjes[self.beurt]
+        return dopje is self.dopjes[self.volgorde[self.beurt]]
 
     def beurtregeling(self):
         self.beurt += 1
@@ -150,7 +153,7 @@ class Dopjesmodel:
     def terug_naar_start(self):
         self.dopje_x = self.start_x
         self.dopje_y = self.start_y
-        
+
 
     def bereken_trekafstand(self):
         self.snelheid_x = self.xdopjebegin - self.xdopjeend
